@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Deco Store Blog — Party decoration tips, balloon arrangement guides, event styling ideas, and DIY celebration kit tutorials." />
+  <title>Insights &amp; Blog — Deco Store</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎈</text></svg>">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dark-mode.css" />
+  <link id="rtl-stylesheet" rel="stylesheet" href="../assets/css/rtl.css" disabled />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .blog-filter { display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem; }
+    .blog-filter-btn { padding:.5rem 1.3rem;border:2px solid var(--border);border-radius:var(--radius-full);font-weight:500;font-size:.85rem;color:var(--text-secondary);transition:var(--transition-bounce);background:var(--bg-card); }
+    .blog-filter-btn:hover,.blog-filter-btn.active { background:var(--primary);border-color:var(--primary);color:#fff;transform:translateY(-2px); }
+    .featured-post { display:grid;grid-template-columns:1fr;gap:2rem;margin-bottom:4rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden; }
+    @media(min-width:1025px){ .featured-post { grid-template-columns:1.5fr 1fr; } }
+    .featured-post-img { height:320px;overflow:hidden; }
+    @media(min-width:768px){ .featured-post-img { height:420px; } }
+    @media(min-width:1024px){ .featured-post-img { height:480px; } }
+    @media(min-width:1025px){ .featured-post-img { height:100%; } }
+    .featured-post-img img { width:100%;height:100%;object-fit:cover;transition:transform .5s ease; }
+    .featured-post:hover .featured-post-img img { transform:scale(1.05); }
+    .featured-post-body { padding:2.5rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center; }
+    .sidebar-card { background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;margin-bottom:1.5rem; }
+    .sidebar-card h4 { margin-bottom:1.25rem;font-size:1.1rem; }
+    .recent-post { display:flex;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--border);transition:var(--transition); }
+    .recent-post:last-child { border-bottom:none; }
+    .recent-post:hover { padding-left:.5rem; }
+    .recent-post-img { width:64px;height:64px;border-radius:var(--radius-sm);overflow:hidden;flex-shrink:0; }
+    .recent-post-img img { width:100%;height:100%;object-fit:cover; }
+    .recent-post-title { font-weight:500;font-size:.88rem;margin-bottom:.3rem;transition:var(--transition); }
+    .recent-post:hover .recent-post-title { color:var(--primary); }
+    .recent-post-date { font-size:.78rem;color:var(--text-light); }
+    .tags { display:flex;flex-wrap:wrap;gap:.5rem; }
+    .tag-pill { padding:.3rem .9rem;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-full);font-size:.8rem;color:var(--text-secondary);transition:var(--transition-bounce);cursor:pointer; }
+    .tag-pill:hover { background:var(--primary);border-color:var(--primary);color:#fff;transform:scale(1.05); }
+    .main-blog-grid { display:grid;grid-template-columns:1fr;gap:3rem; }
+    @media(min-width:1024px){ .main-blog-grid { grid-template-columns:2fr 1fr; } }
+    @media(max-width:1023px){
+      .main-blog-grid > aside {
+        order: -1;
+      }
+    }
+    @media(max-width:360px) {
+      .section[aria-label="Newsletter"] form input,
+      .section[aria-label="Newsletter"] form button {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+    @media(min-width: 1024px) {
+      #glass-balustrade-card {
+        display: none !important;
+      }
+    }
+    #extra-1440-card {
+      display: none !important;
+    }
+    @media(min-width: 1440px) {
+      #extra-1440-card {
+        display: flex !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <nav class="nav-container">
+    <a href="../index.html" class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; color:#fff; display:block;">
+          <rect x="7" y="13" width="10" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <rect x="6" y="11" width="12" height="2" rx="0.5" fill="var(--accent)" fill-opacity="0.6" stroke="currentColor" stroke-width="1.8" />
+          <line x1="12" y1="11" x2="12" y2="21" stroke="currentColor" stroke-width="1.5" />
+          <path d="M12 11c-1-1.5-2-1.5-2-.5s1.5 1 2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+          <path d="M12 11c1-1.5 2-1.5 2-.5s-1.5 1-2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+          <ellipse cx="12" cy="5" rx="3.5" ry="4" fill="var(--primary)" fill-opacity="0.3" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 9c-.5 0.7 0.5 1.4 0 2" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <path d="M4 4l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+          <path d="M20 7l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <span class="brand-name">Deco <span>Store</span></span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="home2.html" class="nav-link">Home 2</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="blog.html" class="nav-link active">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="window.Deco.RTLManager.toggle()" title="Toggle RTL" aria-label="Toggle RTL" style="font-size: 0.78rem; font-weight: 550;">RTL</button>
+      <button class="nav-icon-btn" onclick="window.Deco.ThemeManager.toggle()" title="Toggle Theme" aria-label="Toggle theme"><i class="theme-toggle-icon fas fa-moon"></i></button>
+      <a href="login.html" class="btn btn-primary btn-sm">Enquire</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="mobile-menu" role="dialog" aria-modal="true">
+  <button class="mobile-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  <a href="../index.html" class="nav-link">Home</a>
+  <a href="home2.html" class="nav-link">Home 2</a>
+  <a href="about.html" class="nav-link">About</a>
+  <a href="services.html" class="nav-link">Services</a>
+  <a href="blog.html" class="nav-link active">Blog</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <div class="mobile-menu-actions">
+    <div class="mobile-menu-row">
+      <button class="btn btn-ghost" onclick="window.Deco.RTLManager.toggle()" style="font-weight: 550;">RTL</button>
+      <button class="btn btn-ghost" onclick="window.Deco.ThemeManager.toggle()"><i class="theme-toggle-icon fas fa-moon"></i></button>
+    </div>
+    <a href="login.html" class="btn btn-primary">Enquire</a>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-container">
+    <div class="page-header-content">
+      <h1>Party Decoration Insights</h1>
+      <p>Balloon styling tips, event theme ideas, DIY decoration guides, and celebration inspiration straight from our studio.</p>
+    </div>
+    <div class="page-header-image">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80" alt="Deco Store Blog" />
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 2: BLOG GRID + SIDEBAR ══ -->
+<section class="section bg-secondary-section" aria-label="Blog posts">
+  <div class="container">
+    <div class="text-center animate-on-scroll" style="margin-bottom:2rem;">
+      <span class="section-label">All Articles</span>
+      <h2 class="section-title">Latest from Our Studio</h2>
+    </div>
+    <div class="blog-filter">
+      <button class="blog-filter-btn active" data-filter="all">All</button>
+      <button class="blog-filter-btn" data-filter="guides">Decoration Guides</button>
+      <button class="blog-filter-btn" data-filter="cases">Event Stories</button>
+      <button class="blog-filter-btn" data-filter="diy">DIY Tips</button>
+      <button class="blog-filter-btn" data-filter="trends">Trends</button>
+    </div>
+
+    <div class="main-blog-grid">
+      <!-- Posts -->
+      <div>
+        <div class="blog-grid">
+          <!-- Post 1 -->
+          <div class="blog-card animate-on-scroll delay-1" data-category="guides">
+            <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600&q=80" alt="How to Style an Organic Balloon Arch" loading="lazy" /></div>
+            <div class="blog-card-body">
+              <div class="blog-meta"><span><i class="fas fa-calendar"></i> Dec 5, 2024</span><span><i class="fas fa-clock"></i> 5 min</span></div>
+              <h3>How to Style a Perfect Organic Balloon Arch</h3>
+              <p>Choose the right latex sizes, colors and cluster arrangement for a full, natural-looking organic balloon arch that wows your guests.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <!-- Post 2 -->
+          <div class="blog-card animate-on-scroll delay-2" data-category="trends">
+            <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&q=80" alt="Top 7 Birthday Decoration Trends" loading="lazy" /></div>
+            <div class="blog-card-body">
+              <div class="blog-meta"><span><i class="fas fa-calendar"></i> Nov 28, 2024</span><span><i class="fas fa-clock"></i> 6 min</span></div>
+              <h3>Top 7 Birthday Decoration Trends for 2025</h3>
+              <p>From neon signs and chrome balloons to dried pampas backdrops and custom photo walls — we cover what's hot in party décor this year.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <!-- Post 3 -->
+          <div class="blog-card animate-on-scroll delay-1" data-category="cases">
+            <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Grand Wedding Backdrop Setup" loading="lazy" /></div>
+            <div class="blog-card-body">
+              <div class="blog-meta"><span><i class="fas fa-calendar"></i> Nov 20, 2024</span><span><i class="fas fa-clock"></i> 4 min</span></div>
+              <h3>Behind the Scenes: A Grand Wedding Backdrop Setup</h3>
+              <p>A detailed walkthrough of how we designed, sourced, and assembled a 20ft floral-and-balloon stage backdrop for a 500-guest wedding hall.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <!-- Post 4 -->
+          <div id="glass-balustrade-card" class="blog-card animate-on-scroll delay-2" data-category="diy">
+            <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=600&q=80" alt="DIY Balloon Garland at Home" loading="lazy" /></div>
+            <div class="blog-card-body">
+              <div class="blog-meta"><span><i class="fas fa-calendar"></i> Nov 12, 2024</span><span><i class="fas fa-clock"></i> 3 min</span></div>
+              <h3>DIY Balloon Garland: Complete Step-by-Step Guide</h3>
+              <p>Everything you need to assemble a beautiful balloon garland at home — from inflating sizes to attaching and securing the strip to any surface.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <!-- Post 5 -->
+          <div id="extra-1440-card" class="blog-card animate-on-scroll delay-1" data-category="guides">
+            <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80" alt="Choosing Backdrop Colors for Your Event" loading="lazy" /></div>
+            <div class="blog-card-body">
+              <div class="blog-meta"><span><i class="fas fa-calendar"></i> Nov 05, 2024</span><span><i class="fas fa-clock"></i> 7 min</span></div>
+              <h3>Choosing the Right Backdrop Colors for Every Occasion</h3>
+              <p>A deep dive into color psychology, seasonal palettes, and contrast pairings to find the perfect backdrop theme for birthdays, weddings, and corporate events.</p>
+              <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:2.5rem;">
+          <a href="#" class="btn btn-secondary btn-lg">Load More Articles <i class="fas fa-chevron-down"></i></a>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside>
+        <div class="sidebar-card animate-on-scroll">
+          <h4>Search</h4>
+          <div style="position:relative;">
+            <input type="search" class="form-control" placeholder="Search articles..." aria-label="Search articles" />
+            <button style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--primary);" aria-label="Search"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+        <div class="sidebar-card animate-on-scroll delay-1">
+          <h4>Recent Posts</h4>
+          <div class="recent-post"><div class="recent-post-img"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=120&q=60" alt="Recent post" loading="lazy" /></div><div><div class="recent-post-title">Styling a Perfect Balloon Arch</div><div class="recent-post-date">Dec 5, 2024</div></div></div>
+          <div class="recent-post"><div class="recent-post-img"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=120&q=60" alt="Recent post" loading="lazy" /></div><div><div class="recent-post-title">Top Birthday Decoration Trends</div><div class="recent-post-date">Nov 28, 2024</div></div></div>
+          <div class="recent-post"><div class="recent-post-img"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=120&q=60" alt="Recent post" loading="lazy" /></div><div><div class="recent-post-title">Grand Wedding Backdrop Setup</div><div class="recent-post-date">Nov 20, 2024</div></div></div>
+        </div>
+        <div class="sidebar-card animate-on-scroll delay-2">
+          <h4>Popular Tags</h4>
+          <div class="tags">
+            <span class="tag-pill">Balloon Arches</span><span class="tag-pill">Backdrops</span><span class="tag-pill">Wedding Decor</span><span class="tag-pill">Birthday Themes</span><span class="tag-pill">DIY Kits</span><span class="tag-pill">Bulk Supplies</span><span class="tag-pill">Foil Balloons</span><span class="tag-pill">Corporate Events</span><span class="tag-pill">Pastel Themes</span>
+          </div>
+        </div>
+        <div class="sidebar-card animate-on-scroll delay-3" style="background:linear-gradient(135deg,var(--primary),var(--primary-light));border-color:transparent;">
+          <h4 style="color:#fff;margin-bottom:.75rem;">Free Decoration Proposal</h4>
+          <p style="color:rgba(255,255,255,.85);font-size:.9rem;margin-bottom:1.25rem;">Share your venue photos or theme mood board. We will suggest a decoration concept and provide a free quote!</p>
+          <a href="contact.html" class="btn btn-white btn-sm" style="width:100%;justify-content:center;">Get Free Quote</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 3: FAQ ══ -->
+<section class="section" aria-label="FAQ">
+  <div class="container" style="max-width:800px;">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">Event Styling &amp; Orders</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-desc">Quick answers about our balloon and decoration services. Still have doubts? Drop us a message anytime!</p>
+    </div>
+    <div style="margin-top:2rem;">
+      <div class="faq-item animate-on-scroll delay-1">
+        <div class="faq-question">Do you provide setup and teardown services at the venue? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer"><p>Yes! For all our standard and premium packages, our team handles complete setup at your venue and collects all materials after the event. You just enjoy the party!</p></div>
+      </div>
+      <div class="faq-item animate-on-scroll delay-2">
+        <div class="faq-question">How far in advance should I place a decoration order? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer"><p>We recommend booking at least 7–10 days in advance for standard packages. For large weddings and corporate events requiring custom design mockups, 3–4 weeks ahead is ideal.</p></div>
+      </div>
+      <div class="faq-item animate-on-scroll delay-3">
+        <div class="faq-question">Can I provide my own theme references or character printouts? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer"><p>Absolutely! We love working with custom themes. Send us images, color palettes, or character references and our designers will incorporate them into your backdrop and balloon layout.</p></div>
+      </div>
+      <div class="faq-item animate-on-scroll delay-4">
+        <div class="faq-question">Do you offer DIY kits for home delivery? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer"><p>Yes! Our DIY Garland and Backdrop Kits are available for home delivery with pre-sorted balloon assortments, decoration strips, step-by-step instructions, and all required accessories.</p></div>
+      </div>
+      <div class="faq-item animate-on-scroll delay-5">
+        <div class="faq-question">What are your bulk pricing options for event planners? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer"><p>We offer tiered wholesale pricing for event planners and decorators. Discounts start at 15% for 5+ events per month and scale up to 35% for our top-tier corporate partners. Contact us for a custom quotation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 4: NEWSLETTER ══ -->
+<section class="section bg-secondary-section" aria-label="Newsletter">
+  <div class="container" style="max-width:700px;">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">Stay in the Loop</span>
+      <h2 class="section-title">Get Deco Store Updates</h2>
+      <p class="section-desc">New decoration ideas, event theme reveals, DIY guides, and exclusive early-bird discount offers — delivered to your inbox.</p>
+      <form data-validate-form style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;">
+        <input type="email" class="form-control" placeholder="Enter your email address" data-validate="required,email" style="max-width:320px;" aria-label="Email address" />
+        <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-paper-plane"></i> Subscribe Free</button>
+      </form>
+      <p style="margin-top:1rem;font-size:.82rem;color:var(--text-light);">No spam, ever. Unsubscribe anytime. 🔒</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner"><div class="container">
+  <span class="section-label" style="color:var(--accent)">Book Your Event</span>
+  <h2>Let's Style Your Next Celebration Together</h2>
+  <p>Share your event details and we'll put together a gorgeous, personalized decoration proposal with pricing — completely free and no-obligation.</p>
+  <div class="cta-actions"><a href="contact.html" class="btn btn-accent btn-lg"><i class="fas fa-calendar-check"></i> Request Free Proposal</a><a href="services.html" class="btn btn-ghost btn-lg"><i class="fas fa-gift"></i> View Our Packages</a></div>
+</div></section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="../index.html" class="brand" style="text-decoration: none; margin-bottom: 1.5rem; display: inline-flex; align-items: center;">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; color:#fff; display:block;">
+            <rect x="7" y="13" width="10" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <rect x="6" y="11" width="12" height="2" rx="0.5" fill="var(--accent)" fill-opacity="0.6" stroke="currentColor" stroke-width="1.8" />
+            <line x1="12" y1="11" x2="12" y2="21" stroke="currentColor" stroke-width="1.5" />
+            <path d="M12 11c-1-1.5-2-1.5-2-.5s1.5 1 2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+            <path d="M12 11c1-1.5 2-1.5 2-.5s-1.5 1-2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+            <ellipse cx="12" cy="5" rx="3.5" ry="4" fill="var(--primary)" fill-opacity="0.3" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 9c-.5 0.7 0.5 1.4 0 2" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <path d="M4 4l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+            <path d="M20 7l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <span class="brand-name">Deco <span>Store</span></span>
+      </a>
+      <p class="footer-desc">Designing and styling premium balloon arches, custom backdrops, and DIY celebration kits to make every event unforgettable.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-link" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+    </div>
+    <div><h4 class="footer-heading">Deco Store</h4><ul class="footer-links"><li><a href="../index.html" class="footer-link">Home</a></li><li><a href="about.html" class="footer-link">About Us</a></li><li><a href="services.html" class="footer-link">Our Services</a></li><li><a href="blog.html" class="footer-link">Insights &amp; Blog</a></li><li><a href="contact.html" class="footer-link">Contact Us</a></li></ul></div>
+    <div><h4 class="footer-heading">Services</h4><ul class="footer-links"><li><a href="services.html" class="footer-link">Balloon &amp; Backdrop Packages</a></li><li><a href="services.html" class="footer-link">Occasion Decoration Themes</a></li><li><a href="services.html" class="footer-link">DIY Celebration Kits</a></li><li><a href="services.html" class="footer-link">Corporate Event Decor</a></li><li><a href="services.html" class="footer-link">Bulk Party Supplies</a></li></ul></div>
+    <div><h4 class="footer-heading">Contact Info</h4><ul class="footer-links"><li><a href="tel:+919876543210" class="footer-link"><i class="fas fa-phone" style="width:16px;color:var(--accent)"></i> +91 98765 43210</a></li><li><a href="mailto:hello@decostore.in" class="footer-link"><i class="fas fa-envelope" style="width:16px;color:var(--accent)"></i> hello@decostore.in</a></li><li><a href="#" class="footer-link"><i class="fas fa-map-marker-alt" style="width:16px;color:var(--accent)"></i> Anna Nagar, Chennai</a></li><li><a href="#" class="footer-link"><i class="fas fa-clock" style="width:16px;color:var(--accent)"></i> Mon–Sat: 9AM–6PM</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 Deco Store. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div></div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

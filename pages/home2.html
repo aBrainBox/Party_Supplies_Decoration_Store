@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Deco Store — Alternate landing page featuring decoration timelines, styling packages, and our expert decorating team." />
+  <title>Deco Store — Home 2</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎈</text></svg>">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dark-mode.css" />
+  <link id="rtl-stylesheet" rel="stylesheet" href="../assets/css/rtl.css" disabled />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* Home2 specific: split hero */
+    .hero2 {
+      min-height: 80vh;
+      display: grid;
+      grid-template-columns: 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media(min-width:1024px) {
+      .hero2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .schedule-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        justify-content: flex-start;
+        padding: 0.5rem 1rem 12px 1rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: auto;
+        scrollbar-color: var(--primary) rgba(0, 0, 0, 0.05);
+      }
+      .schedule-tabs::-webkit-scrollbar {
+        height: 6px;
+        display: block;
+      }
+      .schedule-tabs::-webkit-scrollbar-thumb {
+        background-color: var(--primary);
+        border-radius: 3px;
+      }
+      .schedule-tabs::-webkit-scrollbar-track {
+        background-color: rgba(0, 0, 0, 0.05);
+        border-radius: 3px;
+      }
+      .tab-btn {
+        flex-shrink: 0;
+      }
+    }
+
+    @media(max-width:1023px) {
+      .hero2 {
+        margin-bottom: 3.5rem;
+      }
+    }
+
+    .hero2-content {
+      background: linear-gradient(135deg, var(--secondary) 0%, #242424 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(var(--nav-height) + 3.5rem) 2rem 4.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero2-image {
+      position: relative;
+      min-height: 35vh;
+    }
+
+    @media(min-width:1024px) {
+      .hero2-image {
+        min-height: 80vh;
+      }
+    }
+
+    .hero2-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero2-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--secondary) 0%, transparent 30%);
+    }
+
+    .floating-badge {
+      position: absolute;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 2;
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    .floating-badge-1 {
+      bottom: 8rem;
+      left: 1rem;
+    }
+
+    .floating-badge-2 {
+      top: 8rem;
+      right: 1rem;
+    }
+
+    @media(min-width:1024px) {
+      .floating-badge-1 {
+        bottom: 8rem;
+        left: -4rem;
+      }
+
+      .floating-badge-2 {
+        top: 8rem;
+        right: 2rem;
+      }
+    }
+
+    .fb-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .fb-text .label {
+      font-size: .75rem;
+      color: var(--text-light);
+      letter-spacing: .5px;
+    }
+
+    .fb-text .value {
+      font-weight: 500;
+      font-size: .95rem;
+      color: var(--text-primary);
+    }
+
+    /* Video section */
+    .video-section {
+      padding: 4rem 1.5rem;
+    }
+
+    /* Schedule */
+    .schedule-tabs {
+      display: flex;
+      gap: .75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      padding: .6rem 1.4rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-full);
+      font-weight: 500;
+      font-size: .9rem;
+      color: var(--text-secondary);
+      transition: var(--transition-bounce);
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn .4s ease;
+    }
+
+    /* New Section: Fabrication Technology */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .tech-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: var(--transition-bounce);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .tech-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+    .tech-card-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(255, 71, 126, 0.25);
+    }
+    .tech-card h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+    .tech-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+    .tech-badge-container {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: auto;
+    }
+    .tech-badge {
+      background: var(--bg-secondary);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 550;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 71, 126, 0.15);
+    }
+
+    /* New Section: Structural Engineering & Deflection Control */
+    .eng-section {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .eng-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .eng-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary); /* High-end engineering header bar accent */
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      transition: var(--transition-bounce);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+    .eng-card:hover {
+      border-color: var(--primary);
+      border-top-color: var(--primary-light);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-5px);
+    }
+    .eng-card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    .eng-card-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 71, 126, 0.1);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .eng-card h3 {
+      font-size: 1.20rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .eng-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .eng-list li {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      line-height: 1.5;
+    }
+    .eng-list li i {
+      color: var(--primary);
+      margin-top: 4px;
+      font-size: 0.85rem;
+      flex-shrink: 0; /* Prevents layout distortion */
+    }
+
+    /* Media query to center the 3rd card in grids only on 768px-1024px screens */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .tech-grid, .eng-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tech-grid .tech-card:nth-child(3) {
+        grid-column: span 2;
+        justify-self: center;
+        width: calc(50% - 1.25rem); /* Matches exact width of 2nd card in 2.5rem gap grid */
+      }
+      .eng-grid .eng-card:nth-child(3) {
+        grid-column: span 2;
+        justify-self: center;
+        width: calc(50% - 1rem); /* Matches exact width of 2nd card in 2.0rem gap grid */
+      }
+    }
+
+    /* New Section: Retrofit Engineering & Site Logistics */
+    .logistics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      margin-top: 3.5rem;
+      align-items: center;
+    }
+    @media(min-width: 1024px) {
+      .logistics-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+    .logistics-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .logistics-step {
+      display: flex;
+      gap: 1.5rem;
+      position: relative;
+    }
+    .logistics-step::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 40px;
+      bottom: -30px;
+      width: 2px;
+      background: var(--border);
+    }
+    .logistics-step:last-child::before {
+      display: none;
+    }
+    .step-number {
+      width: 42px;
+      height: 42px;
+      background: var(--bg-secondary);
+      border: 2px solid var(--primary);
+      color: var(--primary-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1rem;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .logistics-step.active .step-number {
+      background: var(--primary);
+      color: #fff;
+    }
+    .step-info h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .step-info p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .logistics-visual {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .visual-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .visual-stat-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 71, 126, 0.1);
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .visual-stat-info .stat-val {
+      font-size: 1.25rem;
+      font-weight: 550;
+      color: var(--text-primary);
+      display: block;
+      line-height: 1.2;
+    }
+    .visual-stat-info .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <nav class="nav-container">
+      <a href="../index.html" class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; color:#fff; display:block;">
+            <rect x="7" y="13" width="10" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <rect x="6" y="11" width="12" height="2" rx="0.5" fill="var(--accent)" fill-opacity="0.6" stroke="currentColor" stroke-width="1.8" />
+            <line x1="12" y1="11" x2="12" y2="21" stroke="currentColor" stroke-width="1.5" />
+            <path d="M12 11c-1-1.5-2-1.5-2-.5s1.5 1 2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+            <path d="M12 11c1-1.5 2-1.5 2-.5s-1.5 1-2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+            <ellipse cx="12" cy="5" rx="3.5" ry="4" fill="var(--primary)" fill-opacity="0.3" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 9c-.5 0.7 0.5 1.4 0 2" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <path d="M4 4l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+            <path d="M20 7l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <span class="brand-name">Deco <span>Store</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="home2.html" class="nav-link active">Home 2</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" onclick="window.Deco.RTLManager.toggle()" title="Toggle RTL"
+          aria-label="Toggle RTL" style="font-size: 0.78rem; font-weight: 550;">RTL</button>
+        <button class="nav-icon-btn" onclick="window.Deco.ThemeManager.toggle()" title="Toggle Theme"
+          aria-label="Toggle theme"><i class="theme-toggle-icon fas fa-moon"></i></button>
+        <a href="login.html" class="btn btn-primary btn-sm">Enquire</a>
+      </div>
+      <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" role="dialog" aria-modal="true">
+    <button class="mobile-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="home2.html" class="nav-link active">Home 2</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div class="mobile-menu-actions">
+      <div class="mobile-menu-row">
+        <button class="btn btn-ghost" onclick="window.Deco.RTLManager.toggle()" style="font-weight: 550;">RTL</button>
+        <button class="btn btn-ghost" onclick="window.Deco.ThemeManager.toggle()"><i
+            class="theme-toggle-icon fas fa-moon"></i></button>
+      </div>
+      <a href="login.html" class="btn btn-primary">Enquire</a>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 1: HERO alternate ══ -->
+  <section class="hero" aria-label="Hero alternate">
+    <div class="hero-bg">
+      <img
+        src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=1600&q=80"
+        alt="Premium party backdrop balloon styling" loading="eager" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-particles"></div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-gift"></i>
+          <span>Premium Party &amp; Event Styling</span>
+        </div>
+        <h1 class="hero-title">
+          Where Celebrations
+          <span class="accent-text">Become Art</span>
+        </h1>
+        <p class="hero-desc">
+          Unlock the celebratory potential of your layouts with gorgeous custom backdrop boards, balloon arches, and DIY kits. Turnkey event styling and supply delivery.
+        </p>
+        <div class="hero-actions">
+          <a href="contact.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-calendar-alt"></i> Request Free Proposal
+          </a>
+          <a href="#schedule" class="btn btn-ghost btn-lg">
+            <i class="fas fa-route"></i> See Decoration Timelines
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-number"><span data-counter data-target="500" data-suffix="+">500+</span></span>
+            <span class="hero-stat-label">Events Styled</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-number"><span data-counter data-target="3" data-suffix="">3</span></span>
+            <span class="hero-stat-label">Main Categories</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-number"><span data-counter data-target="15" data-suffix="">15</span></span>
+            <span class="hero-stat-label">Party Stylists</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 2: MATERIAL SPECIALTIES ══ -->
+  <section class="section" aria-label="Apparatus options">
+    <div class="container">
+      <div class="text-center animate-on-scroll">
+        <span class="section-label">Custom Specialties</span>
+        <h2 class="section-title">Three Categories, Infinite Designs</h2>
+        <p class="section-desc">Our studio coordinates custom organic balloons, themed backdrops, and easy DIY kit deliveries to match your party vision.</p>
+      </div>
+      <div class="apparatus-grid">
+        <!-- Balloons -->
+        <div class="apparatus-card animate-on-scroll delay-1">
+          <img src="https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=600&q=80"
+            alt="Bespoke Balloon Arch Setup" loading="lazy" />
+          <div class="apparatus-overlay">
+            <h3>Premium Balloons</h3>
+            <p>Hand-detailed organic arches, pillars, and ceilings in custom color schemes, blending natural warmth with modern festive geometry.</p>
+          </div>
+        </div>
+        <!-- Backdrops -->
+        <div class="apparatus-card animate-on-scroll delay-2">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80"
+            alt="Themed Photo Backdrop boards" loading="lazy" />
+          <div class="apparatus-overlay">
+            <h3>Themed Backdrops</h3>
+            <p>Multi-panel backdrop boards, circular photo walls, and customized vinyl print alignments designed to elevate key spots.</p>
+          </div>
+        </div>
+        <!-- DIY Kits -->
+        <div class="apparatus-card animate-on-scroll delay-3">
+          <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=600&q=80"
+            alt="DIY Party Celebration Kit" loading="lazy" />
+          <div class="apparatus-overlay">
+            <h3>DIY Celebration Kits</h3>
+            <p>Complete balloon garlands, custom banners, and cupcake towers shipped directly to your door with simple visual inflation instructions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ NEW SECTION: FABRICATION TECHNOLOGY ══ -->
+  <section class="section" aria-label="Fabrication Technology">
+    <div class="container">
+      <div class="text-center animate-on-scroll">
+        <span class="section-label">Production Standards</span>
+        <h2 class="section-title">Our Quality &amp; Decor Standards</h2>
+        <p class="section-desc">We leverage high-grade biodegradable latex, custom panel prints, and certified rigging safety to ensure flawless event execution.</p>
+      </div>
+      <div class="tech-grid">
+        <!-- CNC Wood Milling -->
+        <div class="tech-card animate-on-scroll delay-1">
+          <div class="tech-card-icon">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <h3>Eco-Friendly Latex</h3>
+          <p>All our balloons are sourced from 100% natural, biodegradable latex, ensuring they decompose safely and match environmental standards.</p>
+          <div class="tech-badge-container">
+            <span class="tech-badge">100% Natural Latex</span>
+            <span class="tech-badge">Vibrant Colors</span>
+          </div>
+        </div>
+        <!-- Laser Metal Cutting -->
+        <div class="tech-card animate-on-scroll delay-2">
+          <div class="tech-card-icon">
+            <i class="fas fa-print"></i>
+          </div>
+          <h3>Custom High-Resolution Backdrops</h3>
+          <p>We utilize modern wide-format flatbed printing on durable boards. Every panel features clean color matching and sharp decal prints.</p>
+          <div class="tech-badge-container">
+            <span class="tech-badge">Scratch-Resistant Matte</span>
+            <span class="tech-badge">Seamless Fitment</span>
+          </div>
+        </div>
+        <!-- Glass Autoclave Lamination -->
+        <div class="tech-card animate-on-scroll delay-3">
+          <div class="tech-card-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Certified Rigging &amp; Safety</h3>
+          <p>Our setups utilize professional-grade, load-tested hanging systems and weighted stands to prevent tipping and ensure guest safety.</p>
+          <div class="tech-badge-container">
+            <span class="tech-badge">Weighted Bases</span>
+            <span class="tech-badge">Stable Indoor/Outdoor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 3: PROJECT PHASES & TIMELINES ══ -->
+  <section class="section bg-secondary-section" id="schedule" aria-label="Class schedule">
+    <div class="container">
+      <div class="text-center animate-on-scroll">
+        <span class="section-label">Decoration Workflow</span>
+        <h2 class="section-title">Timelines &amp; Project Phases</h2>
+        <p class="section-desc">We coordinate steps from initial design mood board to final on-site setup, ensuring style alignment.</p>
+      </div>
+      <div class="schedule-tabs">
+        <button class="tab-btn active" onclick="showTab('mon',this)">1. Concept Design</button>
+        <button class="tab-btn" onclick="showTab('tue',this)">2. Inventory Check</button>
+        <button class="tab-btn" onclick="showTab('wed',this)">3. Prep Work</button>
+        <button class="tab-btn" onclick="showTab('thu',this)">4. Transport</button>
+        <button class="tab-btn" onclick="showTab('fri',this)">5. On-site Setup</button>
+        <button class="tab-btn" onclick="showTab('sat',this)">6. Teardown</button>
+      </div>
+      <!-- Stage 1 -->
+      <div id="mon" class="tab-content active">
+        <div class="table-responsive">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Step / Phase</th>
+                <th>Deliverable / Activity</th>
+                <th>Lead Coordinator</th>
+                <th>Required Target Spec</th>
+                <th>Est. Duration</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01. Theme Consultation</td>
+                <td><span class="class-tag tag-pole">Mood boards &amp; colors</span></td>
+                <td>Kavya S.</td>
+                <td>Concept Spec</td>
+                <td>1 Day</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Enquire</a></td>
+              </tr>
+              <tr>
+                <td>02. Digital 3D Preview</td>
+                <td><span class="class-tag tag-silks">Layout mockup preview</span></td>
+                <td>Sneha K.</td>
+                <td>Visual Ready</td>
+                <td>2 Days</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Enquire</a></td>
+              </tr>
+              <tr>
+                <td>03. Palette Selection</td>
+                <td><span class="class-tag tag-lyra">Balloons &amp; florals swatches</span></td>
+                <td>Riya M.</td>
+                <td>Swatch Schedules</td>
+                <td>1 Day</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Enquire</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Stage 2 -->
+      <div id="tue" class="tab-content">
+        <div class="table-responsive">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Step / Phase</th>
+                <th>Deliverable / Activity</th>
+                <th>Lead Coordinator</th>
+                <th>Required Target Spec</th>
+                <th>Est. Duration</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01. Inventory Preparation</td>
+                <td><span class="class-tag tag-aerial">Latex &amp; props count</span></td>
+                <td>Kavya S.</td>
+                <td>Stock count</td>
+                <td>1 Day</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td>
+              </tr>
+              <tr>
+                <td>02. Backdrop Printing</td>
+                <td><span class="class-tag tag-silks">Custom board printing</span></td>
+                <td>Sneha K.</td>
+                <td>Print check</td>
+                <td>2 Days</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Stage 3 -->
+      <div id="wed" class="tab-content">
+        <div class="table-responsive">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Step / Phase</th>
+                <th>Deliverable / Activity</th>
+                <th>Lead Coordinator</th>
+                <th>Required Target Spec</th>
+                <th>Est. Duration</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01. Pre-Inflation</td>
+                <td><span class="class-tag tag-lyra">Balloon sizing check</span></td>
+                <td>Riya M.</td>
+                <td>Setup check</td>
+                <td>1 Day</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td>
+              </tr>
+              <tr>
+                <td>02. Prop Customization</td>
+                <td><span class="class-tag tag-pole">Vinyl stickers alignment</span></td>
+                <td>Riya M.</td>
+                <td>Vinyl alignment</td>
+                <td>1 Day</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Stage 4 -->
+      <div id="thu" class="tab-content">
+        <div class="table-responsive">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Step / Phase</th>
+                <th>Deliverable / Activity</th>
+                <th>Lead Coordinator</th>
+                <th>Required Target Spec</th>
+                <th>Est. Duration</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01. Packing</td>
+                <td><span class="class-tag tag-aerial">Protective transport wraps</span></td>
+                <td>Pritha R.</td>
+                <td>Secure padding</td>
+                <td>1 Day</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td>
+              </tr>
+              <tr>
+                <td>02. Dispatch</td>
+                <td><span class="class-tag tag-pole">Doorstep transit dispatch</span></td>
+                <td>Pritha R.</td>
+                <td>Bubblewrap check</td>
+                <td>1 Day</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Stage 5 -->
+      <div id="fri" class="tab-content">
+        <div class="table-responsive">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Step / Phase</th>
+                <th>Deliverable / Activity</th>
+                <th>Lead Coordinator</th>
+                <th>Required Target Spec</th>
+                <th>Est. Duration</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01. Rigging &amp; Stands</td>
+                <td><span class="class-tag tag-pole">Weighted frame anchoring</span></td>
+                <td>Install Crew</td>
+                <td>Anti-tipping bases</td>
+                <td>1 Day</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td>
+              </tr>
+              <tr>
+                <td>02. Balloon Placement</td>
+                <td><span class="class-tag tag-silks">Arch &amp; garland styling</span></td>
+                <td>Lead Stylist</td>
+                <td>Design alignment</td>
+                <td>1 Day</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Stage 6 -->
+      <div id="sat" class="tab-content">
+        <div class="table-responsive">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Step / Phase</th>
+                <th>Deliverable / Activity</th>
+                <th>Lead Coordinator</th>
+                <th>Required Target Spec</th>
+                <th>Est. Duration</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01. Event Teardown</td>
+                <td><span class="class-tag tag-pole">Clean backdrop dismantling</span></td>
+                <td>Install Crew</td>
+                <td>Cleanup check</td>
+                <td>1 Day</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td>
+              </tr>
+              <tr>
+                <td>02. Return Logistics</td>
+                <td><span class="class-tag tag-silks">Rental collect logistics</span></td>
+                <td>Lead Joiner</td>
+                <td>Prop checklist</td>
+                <td>1 Day</td>
+                <td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ NEW SECTION: STRUCTURAL ENGINEERING STANDARDS ══ -->
+  <section class="section eng-section" aria-label="Engineering Standards">
+    <div class="container">
+      <div class="text-center animate-on-scroll">
+        <span class="section-label">Engineering Rigor</span>
+        <h2 class="section-title">Event Decoration Quality &amp; Safety Standards</h2>
+        <p class="section-desc">We design beyond cosmetics. Every setup undergoes rigorous weight checks and rigging security to ensure guest safety.</p>
+      </div>
+      <div class="eng-grid">
+        <!-- Wind & Weight Load Analysis -->
+        <div class="eng-card animate-on-scroll delay-1">
+          <div class="eng-card-header">
+            <i class="fas fa-wind eng-card-icon"></i>
+            <h3>Wind &amp; Weight Load Analysis</h3>
+          </div>
+          <ul class="eng-list">
+            <li><i class="fas fa-check"></i> <span><strong>Rigging Weight Balance:</strong> We test gravity load limits digitally to prevent backdrop stands from tilting.</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>Wind Resistance:</strong> Outdoor arches are anchored with heavy steel baseplates to withstand moderate wind speeds.</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>Anti-tipping Standards:</strong> Backdrops are checked for stability under accidental impact.</span></li>
+          </ul>
+        </div>
+        <!-- Durable Air & Helium Retention -->
+        <div class="eng-card animate-on-scroll delay-2">
+          <div class="eng-card-header">
+            <i class="fas fa-clock eng-card-icon"></i>
+            <h3>Durable Air &amp; Helium Retention</h3>
+          </div>
+          <ul class="eng-list">
+            <li><i class="fas fa-check"></i> <span><strong>Hi-Float Treatment:</strong> Helium balloons are treated to prolong float times from 12 hours up to 5 days.</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>High-Grade Sealers:</strong> Heat-sealed foil seams prevent air leaks in complex structures.</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>Temperature Adaptability:</strong> Balloon inflation ratios are adjusted depending on indoor AC or outdoor summer heat.</span></li>
+          </ul>
+        </div>
+        <!-- Safety & Compliance Standards -->
+        <div class="eng-card animate-on-scroll delay-3">
+          <div class="eng-card-header">
+            <i class="fas fa-shield-alt eng-card-icon"></i>
+            <h3>Safety &amp; Compliance Standards</h3>
+          </div>
+          <ul class="eng-list">
+            <li><i class="fas fa-check"></i> <span><strong>Fire Retardant Fabrics:</strong> Backdrop curtains and drapes use certified fire-resistant fabrics.</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>Child Safety Focus:</strong> Small loose elements are kept out of reach of infants, following strict safety protocols.</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>Weighted Anchor Bases:</strong> Base weights strictly match size and wind requirements.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 4: DESIGNERS & MAKERS ══ -->
+  <section class="section" aria-label="Instructors">
+    <div class="container">
+      <div class="text-center animate-on-scroll">
+        <span class="section-label">Meet the Team</span>
+        <h2 class="section-title">Our Decoration Specialists</h2>
+        <p class="section-desc">We combine artistic styling expertise with master balloon twisting and custom print disciplines to deliver custom decorations.</p>
+      </div>
+      <div class="team-grid">
+        <!-- Team 1 -->
+        <div class="team-card animate-on-scroll delay-1">
+          <div class="team-avatar">
+            <img src="https://spoonuniversity.com/wp-content/uploads/2024/07/Kavya_Raghavendhran.jpg"
+              alt="Kavya Sundaram" loading="lazy" />
+            <div class="team-social">
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <h3 class="team-name">Kavya Sundaram</h3>
+          <div class="team-role">Founder &amp; Lead Stylist</div>
+          <p class="team-desc">15+ years event styling. Expert in color combinations and theme design.</p>
+        </div>
+        <!-- Team 2 -->
+        <div class="team-card animate-on-scroll delay-2">
+          <div class="team-avatar">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&q=80" alt="Riya Mehta"
+              loading="lazy" />
+            <div class="team-social">
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <h3 class="team-name">Riya Mehta</h3>
+          <div class="team-role">Head of Balloon Artistry</div>
+          <p class="team-desc">Dedicated balloon artist and centerpiece designer. Master of organic garlands.</p>
+        </div>
+        <!-- Team 3 -->
+        <div class="team-card animate-on-scroll delay-3">
+          <div class="team-avatar">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300&q=80" alt="Sneha Krishnan"
+              loading="lazy" />
+            <div class="team-social">
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <h3 class="team-name">Sneha Krishnan</h3>
+          <div class="team-role">Senior Backdrop Designer</div>
+          <p class="team-desc">Specializes in theme visualization, custom backdrops, and printed props.</p>
+        </div>
+        <!-- Team 4 -->
+        <div class="team-card animate-on-scroll delay-4">
+          <div class="team-avatar">
+            <img
+              src="https://media.licdn.com/dms/image/v2/D4E03AQH4L6Onh6_agA/profile-displayphoto-shrink_200_200/B4EZTv8BwSHcAc-/0/1739192278577?e=2147483647&v=beta&t=LQDnzb8GDF0CAZBoMbcPYbpblqmUcqb-JejpLmuxrfc"
+              alt="Pritha Roy" loading="lazy" />
+            <div class="team-social">
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <h3 class="team-name">Pritha Roy</h3>
+          <div class="team-role">Senior DIY Kit Specialist</div>
+          <p class="team-desc">Coordinates party supplies quality checks and designs step-by-step DIY instructions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ NEW SECTION: RETROFIT ENGINEERING & SITE LOGISTICS ══ -->
+  <section class="section" aria-label="Retrofit &amp; Site Logistics">
+    <div class="container">
+      <div class="text-center animate-on-scroll">
+        <span class="section-label">Seamless Execution</span>
+        <h2 class="section-title">Site Logistics &amp; Turnkey Installation</h2>
+        <p class="section-desc">We build to fit. Our setup methodology ensures custom backdrops and balloons integrate cleanly into venues with zero damage.</p>
+      </div>
+      <div class="logistics-grid">
+        <!-- Steps of Logistics -->
+        <div class="logistics-steps">
+          <div class="logistics-step active animate-on-scroll delay-1">
+            <div class="step-number">01</div>
+            <div class="step-info">
+              <h3>Venue Assessment</h3>
+              <p>We review venue photos or perform brief site visits to map ceiling heights, hang points, and electrical outlets before design starts.</p>
+            </div>
+          </div>
+          <div class="logistics-step animate-on-scroll delay-2">
+            <div class="step-number">02</div>
+            <div class="step-info">
+              <h3>Interlocking Modular Setups</h3>
+              <p>Backdrop frames are built as modular pieces in our shop. Each component fits inside elevators and passes standard door frames.</p>
+            </div>
+          </div>
+          <div class="logistics-step animate-on-scroll delay-3">
+            <div class="step-number">03</div>
+            <div class="step-info">
+              <h3>Non-Invasive Anchoring</h3>
+              <p>We use heavy weighted bases and harmless damage-free mounting clips to secure backdrops, protecting wall paint and venue property.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Visual Stats / Proof Cards -->
+        <div class="logistics-visual animate-on-scroll delay-2">
+          <div class="visual-stat-card">
+            <div class="visual-stat-icon">
+              <i class="fas fa-truck-loading"></i>
+            </div>
+            <div class="visual-stat-info">
+              <span class="stat-val">100% Damage-Free</span>
+              <span class="stat-lbl">Protective pads and harmless clips during installation</span>
+            </div>
+          </div>
+          <div class="visual-stat-card">
+            <div class="visual-stat-icon">
+              <i class="fas fa-history"></i>
+            </div>
+            <div class="visual-stat-info">
+              <span class="stat-val">2-Hour On-Site Fitment</span>
+              <span class="stat-lbl">Average time taken to assemble and style standard event backdrops</span>
+            </div>
+          </div>
+          <div class="visual-stat-card">
+            <div class="visual-stat-icon">
+              <i class="fas fa-drafting-compass"></i>
+            </div>
+            <div class="visual-stat-info">
+              <span class="stat-val">Pre-Design Verification</span>
+              <span class="stat-lbl">Balloon inflation testing and theme preview before event day</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 5: EVENT PLANS ══ -->
+  <section class="section membership-section" aria-label="Membership plans">
+    <div class="container">
+      <div class="text-center animate-on-scroll">
+        <span class="section-label">Styling Packages</span>
+        <h2 class="section-title">Invest in Expert Design</h2>
+        <p class="section-desc">Choose a design package that fits your celebration. All plans include custom backdrops, theme layouts and balloon setups.</p>
+      </div>
+      <div class="membership-grid">
+        <!-- Plan 1 -->
+        <div class="membership-card animate-on-scroll delay-1">
+          <div class="membership-icon"><i class="fas fa-gift"></i></div>
+          <h3 class="membership-name">Backdrop &amp; Balloon</h3>
+          <div class="membership-price">₹14,999</div>
+          <div class="membership-period">per event</div>
+          <ul class="membership-features">
+            <li><i class="fas fa-check"></i> 8ft round or rectangle board</li>
+            <li><i class="fas fa-check"></i> Custom vinyl lettering</li>
+            <li><i class="fas fa-check"></i> 2-color organic balloon garland</li>
+            <li><i class="fas fa-check"></i> LED spotlight or neon sign</li>
+            <li><i class="fas fa-check"></i> Delivery, setup, and teardown</li>
+          </ul>
+          <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Book Package</a>
+        </div>
+        <!-- Plan 2 -->
+        <div class="membership-card popular animate-on-scroll delay-2">
+          <span class="popular-badge">Most Popular</span>
+          <div class="membership-icon"><i class="fas fa-award"></i></div>
+          <h3 class="membership-name">Premium Celebration</h3>
+          <div class="membership-price">₹49,999</div>
+          <div class="membership-period">per event</div>
+          <ul class="membership-features">
+            <li><i class="fas fa-check"></i> Digital 3D event layout mockup</li>
+            <li><i class="fas fa-check"></i> Multi-panel themed backdrop board</li>
+            <li><i class="fas fa-check"></i> Premium chrome/pastel balloon wall</li>
+            <li><i class="fas fa-check"></i> Illuminated marquee numbers/letters</li>
+            <li><i class="fas fa-check"></i> Dessert table styling with props</li>
+            <li><i class="fas fa-check"></i> Full site survey &amp; setup</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;">Book Package</a>
+        </div>
+        <!-- Plan 3 -->
+        <div class="membership-card animate-on-scroll delay-3">
+          <div class="membership-icon"><i class="fas fa-crown"></i></div>
+          <h3 class="membership-name">Mega Custom Setup</h3>
+          <div class="membership-price">₹1,49,999</div>
+          <div class="membership-period">per event</div>
+          <ul class="membership-features">
+            <li><i class="fas fa-check"></i> Custom-designed stage backdrop</li>
+            <li><i class="fas fa-check"></i> Grand entrance balloon arch</li>
+            <li><i class="fas fa-check"></i> On-site custom vinyl banner wall</li>
+            <li><i class="fas fa-check"></i> Full floral runners &amp; silk drapes</li>
+            <li><i class="fas fa-check"></i> Dedicated designer &amp; styling crew</li>
+          </ul>
+          <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Book Package</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 6: FAQ ══ -->
+  <section class="section" aria-label="FAQ and newsletter">
+    <div class="container">
+      <div style="grid-template-columns:1fr;gap:4rem;" class="faq-newsletter-grid">
+        <div>
+          <div class="animate-on-scroll text-center">
+            <span class="section-label">FAQ</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-list" style="margin-top:2rem;">
+            <div class="faq-item animate-on-scroll delay-1">
+              <div class="faq-question">Do you provide setup and teardown services? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer">
+                <p>Yes! For all our standard and premium packages, our team handles complete setup at your venue and collects all materials after the event. You just enjoy the party!</p>
+              </div>
+            </div>
+            <div class="faq-item animate-on-scroll delay-2">
+              <div class="faq-question">Can you match custom theme color palettes? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer">
+                <p>Absolutely. We source high-grade biodegradable latex in hundreds of shades and can double-stuff balloons or print custom colors to coordinate with your theme's mood board.</p>
+              </div>
+            </div>
+            <div class="faq-item animate-on-scroll delay-3">
+              <div class="faq-question">What structural anchors do you use for safety? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer">
+                <p>We use heavy flat steel base weights, non-invasive damage-free wall mounting clips, and elastic ties to secure setups safely without leaving marks or damage on venue walls or floors.</p>
+              </div>
+            </div>
+            <div class="faq-item animate-on-scroll delay-4">
+              <div class="faq-question">Do you offer complimentary design checks? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer">
+                <p>Yes. Send us your venue photos or theme ideas, and our decoration team will put together a complimentary color mood-board and layout suggestion at no charge.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner" aria-label="Call to action">
+    <div class="container">
+      <span class="section-label" style="color:var(--accent);">Showroom Open</span>
+      <h2>Experience the Quality in Chennai</h2>
+      <p>Visit our party store and decoration showroom in Anna Nagar. Feel fabric qualities, check balloon styles, and review backdrop setups.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn-accent btn-lg"><i class="fas fa-calendar-alt"></i> Book Showroom Visit</a>
+        <a href="services.html" class="btn btn-ghost btn-lg"><i class="fas fa-images"></i> View Packages</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="brand"
+          style="text-decoration: none; margin-bottom: 1.5rem; display: inline-flex; align-items: center;">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; color:#fff; display:block;">
+              <rect x="7" y="13" width="10" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <rect x="6" y="11" width="12" height="2" rx="0.5" fill="var(--accent)" fill-opacity="0.6" stroke="currentColor" stroke-width="1.8" />
+              <line x1="12" y1="11" x2="12" y2="21" stroke="currentColor" stroke-width="1.5" />
+              <path d="M12 11c-1-1.5-2-1.5-2-.5s1.5 1 2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+              <path d="M12 11c1-1.5 2-1.5 2-.5s-1.5 1-2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+              <ellipse cx="12" cy="5" rx="3.5" ry="4" fill="var(--primary)" fill-opacity="0.3" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 9c-.5 0.7 0.5 1.4 0 2" fill="none" stroke="currentColor" stroke-width="1.2" />
+              <path d="M4 4l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+              <path d="M20 7l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <span class="brand-name">Deco <span>Store</span></span>
+        </a>
+        <p class="footer-desc">Designing and styling premium balloon arches, custom backdrops, and DIY celebration kits to make every event unforgettable.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Deco Store</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html" class="footer-link">Home</a></li>
+          <li><a href="about.html" class="footer-link">About Us</a></li>
+          <li><a href="services.html" class="footer-link">Our Services</a></li>
+          <li><a href="blog.html" class="footer-link">Insights &amp; Blog</a></li>
+          <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Services</h4>
+        <ul class="footer-links">
+          <li><a href="services.html" class="footer-link">Balloon &amp; Backdrop Packages</a></li>
+          <li><a href="services.html" class="footer-link">Occasion Decoration Themes</a></li>
+          <li><a href="services.html" class="footer-link">DIY Celebration Kits</a></li>
+          <li><a href="services.html" class="footer-link">Corporate Event Decor</a></li>
+          <li><a href="services.html" class="footer-link">Bulk Party Supplies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Contact Info</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+919876543210" class="footer-link"><i class="fas fa-phone"
+                style="width:16px;color:var(--accent)"></i> +91 98765 43210</a></li>
+          <li><a href="mailto:hello@decostore.in" class="footer-link"><i class="fas fa-envelope"
+                style="width:16px;color:var(--accent)"></i> hello@decostore.in</a></li>
+          <li><a href="#" class="footer-link"><i class="fas fa-map-marker-alt"
+                style="width:16px;color:var(--accent)"></i> Anna Nagar, Chennai</a></li>
+          <li><a href="#" class="footer-link"><i class="fas fa-clock" style="width:16px;color:var(--accent)"></i>
+              Mon–Sat: 9AM–6PM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Deco Store. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookies Settings</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function showTab(day, btn) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(day).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+
+</html>

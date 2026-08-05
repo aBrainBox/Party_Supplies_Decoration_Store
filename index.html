@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Deco Store — Premium balloon arches, backdrops, DIY party kits, and custom event decoration themes. Showcase by occasion with bulk pricing." />
+  <meta name="keywords" content="balloon decorations, event backdrops, DIY party kits, bulk party supplies, birthday decor, wedding setups, Deco Store" />
+  <title>Deco Store — Premium Party Supplies &amp; Event Decoration</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎈</text></svg>">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dark-mode.css" />
+  <link id="rtl-stylesheet" rel="stylesheet" href="assets/css/rtl.css" disabled />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="header" id="header">
+  <nav class="nav-container">
+    <!-- Brand -->
+    <a href="index.html" class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; color:#fff; display:block;">
+          <rect x="7" y="13" width="10" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <rect x="6" y="11" width="12" height="2" rx="0.5" fill="var(--accent)" fill-opacity="0.6" stroke="currentColor" stroke-width="1.8" />
+          <line x1="12" y1="11" x2="12" y2="21" stroke="currentColor" stroke-width="1.5" />
+          <path d="M12 11c-1-1.5-2-1.5-2-.5s1.5 1 2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+          <path d="M12 11c1-1.5 2-1.5 2-.5s-1.5 1-2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+          <ellipse cx="12" cy="5" rx="3.5" ry="4" fill="var(--primary)" fill-opacity="0.3" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 9c-.5 0.7 0.5 1.4 0 2" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <path d="M4 4l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+          <path d="M20 7l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <span class="brand-name">Deco <span>Store</span></span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="pages/home2.html" class="nav-link">Home 2</a></li>
+      <li><a href="pages/about.html" class="nav-link">About</a></li>
+      <li><a href="pages/services.html" class="nav-link">Services</a></li>
+      <li><a href="pages/blog.html" class="nav-link">Blog</a></li>
+      <li><a href="pages/contact.html" class="nav-link">Contact</a></li>
+    </ul>
+
+    <!-- Desktop Actions -->
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="window.Deco.RTLManager.toggle()" title="Toggle RTL" aria-label="Toggle RTL" style="font-size: 0.78rem; font-weight: 550;">RTL</button>
+      <button class="nav-icon-btn" onclick="window.Deco.ThemeManager.toggle()" title="Toggle Theme" aria-label="Toggle theme">
+        <i class="theme-toggle-icon fas fa-moon"></i>
+      </button>
+      <a href="pages/login.html" class="btn btn-primary btn-sm">Enquire</a>
+    </div>
+
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu" role="dialog" aria-modal="true">
+  <button class="mobile-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  <a href="index.html" class="nav-link active">Home</a>
+  <a href="pages/home2.html" class="nav-link">Home 2</a>
+  <a href="pages/about.html" class="nav-link">About</a>
+  <a href="pages/services.html" class="nav-link">Services</a>
+  <a href="pages/blog.html" class="nav-link">Blog</a>
+  <a href="pages/contact.html" class="nav-link">Contact</a>
+  <div class="mobile-menu-actions">
+    <div class="mobile-menu-row">
+      <button class="btn btn-ghost" onclick="window.Deco.RTLManager.toggle()" style="font-weight: 550;">RTL</button>
+      <button class="btn btn-ghost" onclick="window.Deco.ThemeManager.toggle()"><i class="theme-toggle-icon fas fa-moon"></i></button>
+    </div>
+    <a href="pages/login.html" class="btn btn-primary">Enquire</a>
+  </div>
+</div>
+
+<!-- ══ SECTION 1: HERO ══ -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1600&q=80" alt="Vibrant festive party balloon decorations" loading="eager" />
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles"></div>
+
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-glass-cheers"></i>
+        <span>Premium Party &amp; Event Styling Studio</span>
+      </div>
+      <h1 class="hero-title">
+        Magical Celebrations
+        <span class="accent-text">Crafted for Joy</span>
+      </h1>
+      <p class="hero-desc">
+        Premium balloon packages, stunning custom backdrops, DIY celebration kits, and grand opening designs tailored to make your special moments unforgettable.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/contact.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-calendar-alt"></i> Book Event Decor
+        </a>
+        <a href="pages/services.html" class="btn btn-ghost btn-lg">
+          <i class="fas fa-images"></i> View Themes &amp; Kits
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-number"><span data-counter data-target="500" data-suffix="+">500+</span></span>
+          <span class="hero-stat-label">Events Styled</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number"><span data-counter data-target="10" data-suffix="+">10+</span></span>
+          <span class="hero-stat-label">Years Spreading Joy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 2: FEATURES ══ -->
+<section class="section bg-secondary-section" aria-label="Why choose us">
+  <div class="container">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">Our Philosophy</span>
+      <h2 class="section-title">Artistry Meets <em>Celebration</em></h2>
+      <p class="section-desc">We combine premium decorations with meticulous event design, creating custom backdrops and stunning arrangements for weddings, birthdays, and corporate events.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll delay-1">
+        <div class="feature-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=600&q=80" alt="Professional event styling" class="feature-card-img" />
+        </div>
+        <div class="feature-card-content">
+          <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
+          <h3>Passionate Styling</h3>
+          <p>Every balloon arch, floral arrangement, and themed backdrop is designed by creative decorators with years of experience.</p>
+        </div>
+      </div>
+      <div class="feature-card animate-on-scroll delay-2">
+        <div class="feature-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&q=80" alt="Colorful party backdrop layout" class="feature-card-img" />
+        </div>
+        <div class="feature-card-content">
+          <div class="feature-icon"><i class="fas fa-magic"></i></div>
+          <h3>3D Setup Previews</h3>
+          <p>We create detailed digital 3D mockups of your event venue to let you preview the decorations before we begin installation.</p>
+        </div>
+      </div>
+      <div class="feature-card animate-on-scroll delay-3">
+        <div class="feature-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&q=80" alt="Safe backdrop rigging installation" class="feature-card-img" />
+        </div>
+        <div class="feature-card-content">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Safe Installations</h3>
+          <p>We ensure all backdrops, ceiling balloon installations, and light rigs meet safety compliance and secure load standards.</p>
+        </div>
+      </div>
+      <div class="feature-card animate-on-scroll delay-4">
+        <div class="feature-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1507504038482-76210062ecee?w=600&q=80" alt="Premium balloons and party supplies" class="feature-card-img" />
+        </div>
+        <div class="feature-card-content">
+          <div class="feature-icon"><i class="fas fa-star"></i></div>
+          <h3>Premium Supplies</h3>
+          <p>From eco-friendly biodegradable latex balloons to high-sheen metallic foils, luxury fabrics, and neon marquee letters.</p>
+        </div>
+      </div>
+      <div class="feature-card animate-on-scroll delay-5">
+        <div class="feature-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80" alt="On-site event decoration setup" class="feature-card-img" />
+        </div>
+        <div class="feature-card-content">
+          <div class="feature-icon"><i class="fas fa-truck-loading"></i></div>
+          <h3>Stress-Free Delivery</h3>
+          <p>Our logistics team handles full delivery, on-site setup, styling adjustments, and prompt cleanup post-event, stress-free.</p>
+        </div>
+      </div>
+      <div class="feature-card animate-on-scroll delay-1">
+        <div class="feature-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1549417229-aa67d3263c09?w=600&q=80" alt="Corporate event dinner backdrop styling" class="feature-card-img" />
+        </div>
+        <div class="feature-card-content">
+          <div class="feature-icon"><i class="fas fa-tags"></i></div>
+          <h3>Bulk Pricing Deals</h3>
+          <p>Enjoy tiered wholesale pricing and special packages for grand corporate events, school programs, and massive bookings.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 3: PORTFOLIO COLLECTIONS ══ -->
+<section class="section" aria-label="Featured classes">
+  <div class="container">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">Design Collections</span>
+      <h2 class="section-title">Explore Occasion Themes</h2>
+      <p class="section-desc">We style events to match your dream vision. Explore our decoration designs tailored for different life milestones.</p>
+    </div>
+    <div class="classes-grid home-classes-grid">
+      <!-- Birthdays -->
+      <div class="class-card animate-on-scroll delay-1">
+        <div class="class-card-img">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80" alt="Whimsical birthday balloon decoration theme" loading="lazy" />
+          <span class="class-badge">Fun / Pastel / Themed</span>
+        </div>
+        <div class="class-card-body">
+          <h3>Birthdays &amp; Milestones</h3>
+          <p>From whimsical first birthdays with pastel arches to elegant golden milestone celebrations. Personalized signs and custom characters.</p>
+          <div class="class-meta">
+            <span><i class="fas fa-birthday-cake"></i> Themed Backdrops</span>
+            <span><i class="fas fa-shapes"></i> Balloon Arches</span>
+            <span><i class="fas fa-gift"></i> Table Settings</span>
+          </div>
+          <div class="class-level">
+            <div class="level-dot filled"></div>
+            <div class="level-dot filled"></div>
+            <div class="level-dot filled"></div>
+            <div class="level-dot filled"></div>
+            <div class="level-dot"></div>
+          </div>
+          <div class="class-footer">
+            <span class="class-price">Custom Themes</span>
+            <a href="pages/services.html" class="btn btn-primary btn-sm">View Work</a>
+          </div>
+        </div>
+      </div>
+      <!-- Weddings -->
+      <div class="class-card animate-on-scroll delay-2">
+        <div class="class-card-img">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Floral wedding backdrop decoration" loading="lazy" />
+          <span class="class-badge">Elegant / Romantic</span>
+        </div>
+        <div class="class-card-body">
+          <h3>Weddings &amp; Proposals</h3>
+          <p>Romantic flower walls, luxurious draped fabric arches, fairy light cascades, and giant illuminated marquee lettering.</p>
+          <div class="class-meta">
+            <span><i class="fas fa-heart"></i> Floral Arches</span>
+            <span><i class="fas fa-lightbulb"></i> Fairy Lights</span>
+            <span><i class="fas fa-font"></i> Marquee Letters</span>
+          </div>
+          <div class="class-level">
+            <div class="level-dot filled"></div>
+            <div class="level-dot filled"></div>
+            <div class="level-dot filled"></div>
+            <div class="level-dot filled"></div>
+            <div class="level-dot filled"></div>
+          </div>
+          <div class="class-footer">
+            <span class="class-price">Luxury Backdrops</span>
+            <a href="pages/services.html" class="btn btn-primary btn-sm">View Work</a>
+          </div>
+        </div>
+      </div>
+      <!-- Corporate -->
+      <div class="class-card animate-on-scroll delay-3">
+        <div class="class-card-img">
+          <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80" alt="Corporate event grand entrance balloon arch" loading="lazy" />
+          <span class="class-badge">Professional / Grand</span>
+        </div>
+        <div class="class-card-body">
+          <h3>Corporate &amp; Openings</h3>
+          <p>Bold installations customized to your company brand colors. Grand entrance arches, step-and-repeat walls, and photo-booths.</p>
+          <div class="class-meta">
+            <span><i class="fas fa-building"></i> Brand Colors</span>
+            <span><i class="fas fa-star-of-life"></i> Step &amp; Repeat</span>
+            <span><i class="fas fa-ribbon"></i> Grand Entrances</span>
+          </div>
+          <div class="class-level">
+            <div class="level-dot filled"></div>
+            <div class="level-dot filled"></div>
+            <div class="level-dot filled"></div>
+            <div class="level-dot"></div>
+            <div class="level-dot"></div>
+          </div>
+          <div class="class-footer">
+            <span class="class-price">Corporate Grade</span>
+            <a href="pages/services.html" class="btn btn-primary btn-sm">View Work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:3rem;">
+      <a href="pages/services.html" class="btn btn-secondary btn-lg">Explore Balloon &amp; Backdrop Packages <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 4: SHOWCASE / GALLERY ══ -->
+<section class="section bg-secondary-section" aria-label="Celebrations gallery">
+  <div class="container-lg">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">Project Gallery</span>
+      <h2 class="section-title">Celebrations in Context</h2>
+      <p class="section-desc">Witness our custom backdrops, balloon arches, and DIY kits styling real celebrations across the country.</p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;">
+      <button class="btn btn-primary btn-sm" data-filter="all">All Projects</button>
+      <button class="btn btn-secondary btn-sm" data-filter="decor">Decoration Themes</button>
+      <button class="btn btn-secondary btn-sm" data-filter="packages">Packages</button>
+      <button class="btn btn-secondary btn-sm" data-filter="diy">DIY Kits</button>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item" data-category="decor">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80" alt="Themed birthday party backdrop setup" loading="lazy" />
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-category="packages">
+        <img src="https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=600&q=80" alt="Premium balloon arch styling" loading="lazy" />
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-category="diy">
+        <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=600&q=80" alt="DIY party styling table accessories" loading="lazy" />
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-category="decor">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Beautiful floral wedding setting" loading="lazy" />
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-category="packages">
+        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&q=80" alt="Stunning backdrop and balloon packages setup" loading="lazy" />
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-category="diy">
+        <img src="https://images.unsplash.com/photo-1549417229-aa67d3263c09?w=600&q=80" alt="DIY kit decoration balloon packages" loading="lazy" />
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-category="decor">
+        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80" alt="Themed table floral arrangements decoration" loading="lazy" />
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" data-category="packages">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80" alt="Complete event balloon wall installation" loading="lazy" />
+        <div class="gallery-item-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 5: TESTIMONIALS ══ -->
+<section class="section" aria-label="Testimonials">
+  <div class="container">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title">What Event Hosts Say</h2>
+      <p class="section-desc">Vibrant setups, stress-free execution, and perfect details — shared by our happy clients and event planners.</p>
+    </div>
+    <div class="testimonials-grid">
+      <!-- Testimonial 1 -->
+      <div class="testimonial-card animate-on-scroll delay-1">
+        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="testimonial-text">"Deco Store is our go-to partner for all corporate celebrations. Their 3D mockups are extremely accurate, and their setup crew is incredibly fast and professional. Highly recommended for any event styling!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRazKp9-alpCutWlL8a2ycCrYxdiLgFavVcfL10ey3MIsYiNl_4raBssTEC&s=10" alt="Sarah Jenkins" loading="lazy" /></div>
+          <div>
+            <div class="testimonial-name">Priya Sen</div>
+            <div class="testimonial-role">Lead Event Planner, Sen &amp; Co. Events</div>
+          </div>
+        </div>
+      </div>
+      <!-- Testimonial 2 -->
+      <div class="testimonial-card animate-on-scroll delay-2">
+        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="testimonial-text">"We ordered a DIY balloon arch kit and marquee letters for our daughter's birthday. The kit instructions were super clear, and the balloon quality was outstanding. Deco Store helped make her day extra magical."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="David Rostova" loading="lazy" /></div>
+          <div>
+            <div class="testimonial-name">Sarah &amp; Kabir Roy</div>
+            <div class="testimonial-role">Happy Parents, Birthday Celebration</div>
+          </div>
+        </div>
+      </div>
+      <!-- Testimonial 3 -->
+      <div class="testimonial-card animate-on-scroll delay-3">
+        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <p class="testimonial-text">"Their backdrop styling for our wedding was breathtaking! They customized the floral choices to fit our colors, and set up everything on-time without any hassle. Exceptional communication throughout."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=100&q=80" alt="Marcus Aurelius" loading="lazy" /></div>
+          <div>
+            <div class="testimonial-name">Ananya Das</div>
+            <div class="testimonial-role">Bride, Custom Wedding Decor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-banner" aria-label="Call to action">
+  <div class="container">
+    <span class="section-label" style="color:var(--accent);">Collaborate on Your Event</span>
+    <h2>Bring Celebration Beauty to Life</h2>
+    <p>Whether you're planning a cozy home birthday party, a romantic wedding, or a grand corporate launch, let's create a custom setup that wows your guests.</p>
+    <div class="cta-actions">
+      <a href="pages/contact.html" class="btn btn-accent btn-lg"><i class="fas fa-paper-plane"></i> Request a Quote</a>
+      <a href="pages/contact.html" class="btn btn-ghost btn-lg"><i class="fas fa-phone"></i> Contact a Stylist</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer" aria-label="Site footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand" style="text-decoration: none; margin-bottom: 1.5rem; display: inline-flex; align-items: center;">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; color:#fff; display:block;">
+            <rect x="7" y="13" width="10" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <rect x="6" y="11" width="12" height="2" rx="0.5" fill="var(--accent)" fill-opacity="0.6" stroke="currentColor" stroke-width="1.8" />
+            <line x1="12" y1="11" x2="12" y2="21" stroke="currentColor" stroke-width="1.5" />
+            <path d="M12 11c-1-1.5-2-1.5-2-.5s1.5 1 2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+            <path d="M12 11c1-1.5 2-1.5 2-.5s-1.5 1-2 .5z" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+            <ellipse cx="12" cy="5" rx="3.5" ry="4" fill="var(--primary)" fill-opacity="0.3" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 9c-.5 0.7 0.5 1.4 0 2" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <path d="M4 4l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+            <path d="M20 7l.3.7.7.3-.7.3-.3.7-.3-.7-.7-.3.7-.3z" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <span class="brand-name">Deco <span>Store</span></span>
+      </a>
+      <p class="footer-desc">Designing and styling premium balloon arches, custom backdrops, and DIY celebration kits to make every event unforgettable.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-link" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="footer-heading">Deco Store</h4>
+      <ul class="footer-links">
+        <li><a href="index.html" class="footer-link">Home</a></li>
+        <li><a href="pages/about.html" class="footer-link">About Us</a></li>
+        <li><a href="pages/services.html" class="footer-link">Our Services</a></li>
+        <li><a href="pages/blog.html" class="footer-link">Insights &amp; Blog</a></li>
+        <li><a href="pages/contact.html" class="footer-link">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-heading">Services</h4>
+      <ul class="footer-links">
+        <li><a href="pages/services.html" class="footer-link">Balloon &amp; Backdrop Packages</a></li>
+        <li><a href="pages/services.html" class="footer-link">Occasion Decoration Themes</a></li>
+        <li><a href="pages/services.html" class="footer-link">DIY Celebration Kits</a></li>
+        <li><a href="pages/services.html" class="footer-link">Corporate Event Decor</a></li>
+        <li><a href="pages/services.html" class="footer-link">Bulk Party Supplies</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-heading">Contact Info</h4>
+      <ul class="footer-links">
+        <li><a href="tel:+919876543210" class="footer-link"><i class="fas fa-phone" style="width:16px;color:var(--accent)"></i> +91 98765 43210</a></li>
+        <li><a href="mailto:hello@decostore.in" class="footer-link"><i class="fas fa-envelope" style="width:16px;color:var(--accent)"></i> hello@decostore.in</a></li>
+        <li><a href="#" class="footer-link"><i class="fas fa-map-marker-alt" style="width:16px;color:var(--accent)"></i> Anna Nagar, Chennai</a></li>
+        <li><a href="#" class="footer-link"><i class="fas fa-clock" style="width:16px;color:var(--accent)"></i> Mon–Sat: 9AM–6PM</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Deco Store. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Safety &amp; Guidelines</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
