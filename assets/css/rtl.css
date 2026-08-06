@@ -89,3 +89,13 @@
     left: 1rem;
   }
 }
+
+/* RTL Search Box Overlap Fix */
+[dir="rtl"] .search-input {
+  padding-right: 1.2rem !important;
+  padding-left: 3rem !important; /* Avoid text overlapping with the search icon on the left */
+}
+[dir="rtl"] .search-btn {
+  right: unset !important;
+  left: 1rem !important;
+}

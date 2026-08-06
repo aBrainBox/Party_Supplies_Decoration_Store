@@ -707,6 +707,12 @@ strong, b {
   overflow: hidden;
   flex-shrink: 0;
 }
+.classes-grid .class-card-img {
+  height: 280px; /* Taller images for services page specialties catalog */
+}
+.home-classes-grid .class-card-img {
+  height: 320px; /* Slightly taller images for home page design collections */
+}
 .class-card-img img {
   width: 100%; height: 100%;
   object-fit: cover;
@@ -1230,9 +1236,29 @@ strong, b {
   color: var(--primary); font-weight: 500; font-size: 0.88rem;
   transition: var(--transition);
   margin: 0 auto;
+  text-decoration: none;
 }
-.blog-read-more:hover { gap: 0.7rem; }
-.blog-read-more:hover i { transform: translateX(3px); }
+.blog-read-more:hover {
+  text-decoration: underline;
+}
+
+/* Sidebar Search Box */
+.search-box-wrapper {
+  position: relative;
+}
+.search-input {
+  padding-right: 3rem !important; /* Avoid text overlapping with the search icon on the right */
+}
+.search-btn {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
 
 /* ── Contact Section ── */
 .contact-grid {
@@ -1433,6 +1459,10 @@ select.form-control { appearance: none; cursor: pointer; }
     padding: 2rem 1.25rem;
     border-radius: var(--radius-md);
   }
+  .auth-footer {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
   .auth-controls {
     position: absolute;
     top: 1rem;
@@ -1485,6 +1515,12 @@ select.form-control { appearance: none; cursor: pointer; }
 .map-placeholder i { font-size: 3rem; color: var(--primary); opacity: 0.5; }
 
 /* ── FAQ ── */
+.faq-list {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
 .faq-item {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -2063,9 +2099,13 @@ select.form-control { appearance: none; cursor: pointer; }
   }
   .footer-bottom-links {
     justify-content: center;
-    gap: 0.75rem;
-    flex-wrap: nowrap;
+    gap: 0.5rem;
+    flex-direction: column;
+    align-items: center;
     font-size: 0.78rem;
+  }
+  .footer-bottom-links a {
+    white-space: nowrap;
   }
 }
 
